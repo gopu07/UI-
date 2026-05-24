@@ -3,21 +3,21 @@ import { AreaChart, Area, BarChart, Bar, ResponsiveContainer, XAxis, YAxis, Tool
 import { Trophy, Zap, Flame, Target, BookmarkCheck, Award } from 'lucide-react';
 
 const xpData = [
-  { day: 'Mon', xp: 420 },
-  { day: 'Tue', xp: 680 },
-  { day: 'Wed', xp: 520 },
-  { day: 'Thu', xp: 890 },
-  { day: 'Fri', xp: 750 },
-  { day: 'Sat', xp: 1247 },
-  { day: 'Sun', xp: 0 },
+  { id: 'xp-mon', day: 'Mon', xp: 420 },
+  { id: 'xp-tue', day: 'Tue', xp: 680 },
+  { id: 'xp-wed', day: 'Wed', xp: 520 },
+  { id: 'xp-thu', day: 'Thu', xp: 890 },
+  { id: 'xp-fri', day: 'Fri', xp: 750 },
+  { id: 'xp-sat', day: 'Sat', xp: 1247 },
+  { id: 'xp-sun', day: 'Sun', xp: 0 },
 ];
 
 const topicsData = [
-  { topic: 'LLMs', score: 92 },
-  { topic: 'Agents', score: 85 },
-  { topic: 'RAG', score: 78 },
-  { topic: 'Vision', score: 71 },
-  { topic: 'MLOps', score: 65 },
+  { id: 'topic-llms', topic: 'LLMs', score: 92 },
+  { id: 'topic-agents', topic: 'Agents', score: 85 },
+  { id: 'topic-rag', topic: 'RAG', score: 78 },
+  { id: 'topic-vision', topic: 'Vision', score: 71 },
+  { id: 'topic-mlops', topic: 'MLOps', score: 65 },
 ];
 
 const achievements = [
@@ -132,7 +132,7 @@ export function Profile() {
           <ResponsiveContainer width="100%" height={200}>
             <AreaChart data={xpData}>
               <defs>
-                <linearGradient id="xpGradient" x1="0" y1="0" x2="0" y2="1">
+                <linearGradient id="xpGradientProfile" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor="#8B5CF6" stopOpacity={0.4} />
                   <stop offset="100%" stopColor="#8B5CF6" stopOpacity={0} />
                 </linearGradient>
@@ -141,8 +141,13 @@ export function Profile() {
                 dataKey="day"
                 stroke="rgba(229, 231, 235, 0.3)"
                 style={{ fontSize: '12px' }}
+                tickLine={false}
               />
-              <YAxis stroke="rgba(229, 231, 235, 0.3)" style={{ fontSize: '12px' }} />
+              <YAxis
+                stroke="rgba(229, 231, 235, 0.3)"
+                style={{ fontSize: '12px' }}
+                tickLine={false}
+              />
               <Tooltip
                 contentStyle={{
                   backgroundColor: '#1F2937',
@@ -155,7 +160,7 @@ export function Profile() {
                 dataKey="xp"
                 stroke="#8B5CF6"
                 strokeWidth={2}
-                fill="url(#xpGradient)"
+                fill="url(#xpGradientProfile)"
               />
             </AreaChart>
           </ResponsiveContainer>
@@ -171,13 +176,19 @@ export function Profile() {
           <h3 className="font-semibold mb-6">Topic Mastery</h3>
           <ResponsiveContainer width="100%" height={200}>
             <BarChart data={topicsData} layout="vertical">
-              <XAxis type="number" stroke="rgba(229, 231, 235, 0.3)" style={{ fontSize: '12px' }} />
+              <XAxis
+                type="number"
+                stroke="rgba(229, 231, 235, 0.3)"
+                style={{ fontSize: '12px' }}
+                tickLine={false}
+              />
               <YAxis
                 type="category"
                 dataKey="topic"
                 stroke="rgba(229, 231, 235, 0.3)"
                 style={{ fontSize: '12px' }}
                 width={60}
+                tickLine={false}
               />
               <Tooltip
                 contentStyle={{
@@ -186,7 +197,7 @@ export function Profile() {
                   borderRadius: '12px',
                 }}
               />
-              <Bar dataKey="score" fill="#06B6D4" radius={8} />
+              <Bar dataKey="score" fill="#06B6D4" radius={[0, 8, 8, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </motion.div>
@@ -226,10 +237,10 @@ export function Profile() {
         <div className="flex items-center gap-4 mt-4 text-xs text-muted-foreground">
           <span>Less</span>
           <div className="flex gap-1">
-            <div className="w-3 h-3 rounded-sm bg-surface" />
-            <div className="w-3 h-3 rounded-sm bg-primary/30" />
-            <div className="w-3 h-3 rounded-sm bg-primary/60" />
-            <div className="w-3 h-3 rounded-sm bg-primary" />
+            <div key="heat-0" className="w-3 h-3 rounded-sm bg-surface" />
+            <div key="heat-1" className="w-3 h-3 rounded-sm bg-primary/30" />
+            <div key="heat-2" className="w-3 h-3 rounded-sm bg-primary/60" />
+            <div key="heat-3" className="w-3 h-3 rounded-sm bg-primary" />
           </div>
           <span>More</span>
         </div>
